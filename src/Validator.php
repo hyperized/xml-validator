@@ -67,7 +67,9 @@ final class Validator implements ValidatorInterface
 
         try {
             $document = new DOMDocument($this->version, $this->encoding);
-            $document->loadXML($xml);
+            // Entities and DTDs stay unloaded by default; NONET keeps that so if a
+            // libxml build or a future flag ever resolves them, nothing leaves the host.
+            $document->loadXML($xml, LIBXML_NONET);
 
             if ($xsdPath !== null) {
                 $document->schemaValidate($xsdPath);
