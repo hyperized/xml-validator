@@ -247,6 +247,28 @@ final class ValidatorTest extends TestCase
     }
 
     /**
+     * The schema makes libxml quote the element value in its error, so a
+     * loaded entity would show up in the exception message.
+     */
+    public function testExternalEntitiesAreNeverLoaded(): void
+    {
+        $xml = sprintf(
+            '<?xml version="1.0"?><!DOCTYPE node [<!ENTITY secret SYSTEM "file://%s">]><node>&secret;</node>',
+            self::fixturePath('secret.txt')
+        );
+
+        try {
+            $this->validator->validateXMLString($xml, self::fixturePath('integer.xsd'));
+            self::fail('The document is not a valid integer and must be rejected.');
+        } catch (InvalidXml $exception) {
+            self::assertStringNotContainsString(
+                trim(self::fixture('secret.txt')),
+                $exception->getMessage()
+            );
+        }
+    }
+
+    /**
      * The validator keeps no error state, so an instance stays reusable and
      * shareable. It also leaves libxml's process-global settings alone.
      */
