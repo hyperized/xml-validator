@@ -20,7 +20,7 @@
   },
   "require-dev": {
     "ergebnis/composer-normalize": "^2.52",
-    "phpmd/phpmd": "^2.15 || ^3.0",
+    "phpmd/phpmd": "^3.0",
     "phpstan/phpstan": "^2.2",
     "phpunit/phpunit": "^12.5",
     "squizlabs/php_codesniffer": "^4.0.2"
@@ -45,7 +45,7 @@
     "audit-lock": "composer audit --locked",
     "phpcbf": "vendor/bin/phpcbf",
     "phpcs": "vendor/bin/phpcs",
-    "phpmd": "vendor/bin/phpmd --strict src text cyclomatic.xml",
+    "phpmd": "vendor/bin/phpmd analyze --strict --format=text --ruleset=cyclomatic.xml src",
     "phpstan": "vendor/bin/phpstan analyse",
     "phpunit": "XDEBUG_MODE=coverage vendor/bin/phpunit --configuration phpunit.xml.dist",
     "test": [
