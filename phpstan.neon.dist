@@ -9,4 +9,4 @@ parameters:
     # 8.4 runtime.
     phpVersion:
         min: 80400
-        max: 80699
+        max: 80599
