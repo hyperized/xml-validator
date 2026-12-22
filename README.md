@@ -12,7 +12,7 @@ composer require hyperized/xml-validator
 
 | Package | PHP | Notes |
 | --- | --- | --- |
-| 2.x | ^8.3 | Current. Requires `ext-dom` and `ext-libxml` |
+| 2.x | ^8.4 (2.0.0: ^8.3) | Current. Requires `ext-dom` and `ext-libxml` |
 | 1.x | >=7.2 | Unmaintained. See [Migrating from 1.x](#migrating-from-1x) |
 
 ## Usage

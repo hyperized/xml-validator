@@ -6,7 +6,7 @@ parameters:
         - example.php
     # Analyse against the whole supported range, so syntax or functions that
     # only exist in a newer PHP are caught here instead of in a consumer's
-    # 8.3 runtime.
+    # 8.4 runtime.
     phpVersion:
-        min: 80300
-        max: 80599
+        min: 80400
+        max: 80699
